@@ -1,0 +1,60 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.16",
+    "version": "1.0.0",
+    "id": "YOUR-UNIQUE-APP-ID-HERE",
+    "packageName": "com.company.teamsbot",
+    "developer": {
+        "name": "Your Company",
+        "websiteUrl": "https://your-company.com",
+        "privacyUrl": "https://your-company.com/privacy",
+        "termsOfUseUrl": "https://your-company.com/terms"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Echo Bot",
+        "full": "Echo Bot for Microsoft Teams"
+    },
+    "description": {
+        "short": "A bot that echoes your messages",
+        "full": "This bot will echo back any message you send to it. Perfect for testing and as a starting point for more complex bots."
+    },
+    "accentColor": "#FFFFFF",
+    "bots": [
+        {
+            "botId": "YOUR-BOT-APP-ID-HERE",
+            "scopes": [
+                "personal",
+                "team",
+                "groupchat"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false,
+            "commandLists": [
+                {
+                    "scopes": ["personal", "team", "groupchat"],
+                    "commands": [
+                        {
+                            "title": "help",
+                            "description": "Shows help message"
+                        },
+                        {
+                            "title": "echo",
+                            "description": "Echoes your message"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "your-bot-domain.com"
+    ]
+}

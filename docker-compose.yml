@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  teams-bot:
+    build: .
+    container_name: teams-echo-bot
+    ports:
+      - "3978:3978"
+    environment:
+      - BOT_APP_ID=${BOT_APP_ID}
+      - BOT_APP_PASSWORD=${BOT_APP_PASSWORD}
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    restart: unless-stopped
+    networks:
+      - bot-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3978/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add nginx for SSL termination
+  nginx:
+    image: nginx:alpine
+    container_name: teams-bot-nginx
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/certs:/etc/nginx/certs
+    depends_on:
+      - teams-bot
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
